@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>En Ruta para el Aprendizaje y el Bienestar</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:
+linear-gradient(135deg,#0f172a,#1e3a8a,#06b6d4);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+
+width:min(900px,100%);
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+padding:35px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.35);
+
+text-align:center;
+
+}
+
+h1{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+.subtitle{
+opacity:.9;
+margin-bottom:30px;
+}
+
+.progress{
+
+height:16px;
+
+background:#ffffff22;
+
+border-radius:50px;
+
+overflow:hidden;
+
+margin-bottom:30px;
+
+}
+
+.bar{
+
+height:100%;
+
+width:0%;
+
+background:
+linear-gradient(
+90deg,
+#22c55e,
+#14b8a6
+);
+
+transition:1s;
+
+}
+
+.screen{
+display:none;
+animation:fade .8s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:none;
+}
+}
+
+.card{
+
+padding:25px;
+
+border-radius:25px;
+
+background:#ffffff12;
+
+margin-top:25px;
+
+}
+
+button{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:50px;
+
+background:
+linear-gradient(
+90deg,
+#14b8a6,
+#22c55e
+);
+
+color:white;
+
+font-size:1rem;
+
+cursor:pointer;
+
+margin:10px;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+.option{
+
+display:block;
+
+width:100%;
+
+margin:15px 0;
+
+}
+
+.code{
+
+font-size:2rem;
+
+color:#fde047;
+
+margin:20px;
+
+}
+
+input{
+
+padding:12px;
+
+width:220px;
+
+border:none;
+
+border-radius:20px;
+
+margin:10px;
+
+}
+
+.final{
+
+font-size:1.2rem;
+
+line-height:1.8;
+
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:1.5rem;
+}
+
+.container{
+padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<!-- INICIO -->
+
+<section id="inicio" class="screen active">
+
+<h1>
+🌱 En Ruta para el Aprendizaje y el Bienestar
+</h1>
+
+<p class="subtitle">
+
+Estudiante:
+<b>
+Wilfer Eduardo Velásquez Alcántara
+</b>
+
+</p>
+
+<div class="card">
+
+<p>
+
+Completa los 4 niveles y desbloquea la puerta del bienestar emocional.
+
+</p>
+
+<br>
+
+<button onclick="go('n1',25)">
+Comenzar
+</button>
+
+</div>
+
+</section>
+
+<!-- NIVEL 1 -->
+
+<section id="n1" class="screen">
+
+<h1>
+Nivel 1
+</h1>
+
+<h2>
+Inteligencia emocional
+</h2>
+
+<div class="card">
+
+<p>
+
+¿Qué significa reconocer una emoción?
+
+</p>
+
+<button class="option"
+onclick="correct(1)">
+Identificar cómo me siento
+</button>
+
+<button class="option">
+Ignorar lo que siento
+</button>
+
+<button class="option">
+Reprimir emociones
+</button>
+
+<div id="c1"></div>
+
+</div>
+
+</section>
+
+<!-- NIVEL 2 -->
+
+<section id="n2" class="screen">
+
+<h1>
+Nivel 2
+</h1>
+
+<h2>
+Gestión emocional
+</h2>
+
+<div class="card">
+
+<p>
+
+¿Qué ayuda a gestionar el estrés?
+
+</p>
+
+<button class="option">
+Evitar todo
+</button>
+
+<button class="option"
+onclick="correct(2)">
+Respirar y organizar actividades
+</button>
+
+<button class="option">
+Actuar impulsivamente
+</button>
+
+<div id="c2"></div>
+
+</div>
+
+</section>
+
+<!-- NIVEL 3 -->
+
+<section id="n3" class="screen">
+
+<h1>
+Nivel 3
+</h1>
+
+<h2>
+Regulación emocional
+</h2>
+
+<div class="card">
+
+<p>
+
+Regular emociones significa:
+
+</p>
+
+<button class="option">
+Ocultarlas
+</button>
+
+<button class="option"
+onclick="correct(3)">
+Responder conscientemente
+</button>
+
+<button class="option">
+Negarlas
+</button>
+
+<div id="c3"></div>
+
+</div>
+
+</section>
+
+<!-- NIVEL 4 -->
+
+<section id="n4" class="screen">
+
+<h1>
+Nivel 4
+</h1>
+
+<h2>
+Comunicación asertiva
+</h2>
+
+<div class="card">
+
+<p>
+
+La comunicación asertiva busca:
+
+</p>
+
+<button class="option">
+Imponer opiniones
+</button>
+
+<button class="option"
+onclick="correct(4)">
+Expresar ideas con respeto
+</button>
+
+<button class="option">
+Evitar dialogar
+</button>
+
+<div id="c4"></div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section id="final" class="screen">
+
+<h1>
+🚪 Puerta de Llegada
+</h1>
+
+<div class="card final">
+
+✨ Felicitaciones ✨
+
+<br><br>
+
+Has integrado aprendizajes relacionados con:
+
+<br><br>
+
+🧠 Inteligencia emocional  
+❤️ Gestión emocional  
+🌿 Regulación emocional  
+💬 Comunicación asertiva  
+
+<br><br>
+
+Tu bienestar comienza con pequeñas decisiones diarias.
+
+<br><br>
+
+<button onclick="location.href='#inicio'">
+
+Volver al inicio
+
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+function go(id,progress){
+
+document
+.querySelectorAll(".screen")
+.forEach(
+e=>e.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+document
+.getElementById("bar")
+.style.width=
+progress+"%";
+
+}
+
+function correct(n){
+
+let codes=[
+"",
+"EMO25",
+"GES48",
+"REG72",
+"COM99"
+];
+
+document
+.getElementById(
+"c"+n
+)
+.innerHTML=
+
+`
+<div class="code">
+
+Código:
+${codes[n]}
+
+</div>
+
+<button
+onclick="
+go(
+'${n<4?'n'+(n+1):'final'}',
+${n<4?(n+1)*25:100}
+)
+">
+
+Continuar
+
+</button>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
